@@ -5,15 +5,15 @@
 class Noscat < Formula
   desc "Like netcat, but over your own device mesh: npub-addressed, end-to-end encrypted, no root, no accounts"
   homepage "https://github.com/Letdown2491/noscat"
-  version "0.8.1"
+  version "0.9.0"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/Letdown2491/noscat/releases/download/v#{version}/noscat-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "024b86b48abb94394d9958da745e3a6a8c7a317f8201b440f12a61808b343b74"
+      sha256 "5eb4d0a6e8a30cc3a9ebd990e7a3799696719f882ccd8c2e1bb4537ede41a9f5"
     else
       url "https://github.com/Letdown2491/noscat/releases/download/v#{version}/noscat-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "500aa5fa25949372d011868fa7eb21a08da77d771315fc5e583cd65ad1457d0a"
+      sha256 "c03236cdda5e77312276a4220c13de6be3e60f699368135ce284c6ae208064b4"
     end
   end
 
@@ -21,19 +21,19 @@ class Noscat < Formula
   on_linux do
     if Hardware::CPU.intel?
       url "https://github.com/Letdown2491/noscat/releases/download/v#{version}/noscat-v#{version}-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "72b7f90c024d9d98d2698e1514e6da56dfb018a1b5497a9eae3702aaa6db5734"
+      sha256 "0935104db6df60af771898219f698bd3cec8cc55a6ce288de3b1017580fad64a"
     else
       url "https://github.com/Letdown2491/noscat/releases/download/v#{version}/noscat-v#{version}-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "b8564474875e4499004d9a033ea5b949914c2aed40760d4c417827b16c046bc3"
+      sha256 "85c6ded314f3d4f6d149e2f02fb12c385e0aea241422b2f7c596c6378de33781"
     end
   end
 
   # Linux bottles pour without a C toolchain (the binary is static musl);
   # macOS Homebrew always has CLT, so plain-URL installs are fine there.
   bottle do
-    root_url "https://github.com/Letdown2491/noscat/releases/download/v0.8.1"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "2c528b38c72b18e829a63c3075ebb8f7a3ad68b33f59c432d5cf950fcaec1072"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "50b1976054023197b964637d63af8c627f734f40b493827daa7c9c68de7f340d"
+    root_url "https://github.com/Letdown2491/noscat/releases/download/v0.9.0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "cb0f828b034a27471bdd4bd639324a202d4541ab7a3705b41e9135ca8d18acd6"
+    sha256 cellar: :any_skip_relocation, arm64_linux: "7b0332988a4616ca5547159f481c45342ee48dee12a70e9a176444c524484ee6"
   end
 
   def install
